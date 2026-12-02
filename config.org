@@ -6252,6 +6252,10 @@ We need to change =vulpea-ui--widget-registry=.
   :after (vulpea vulpea-ui)
   :config
   (vulpea-journal-setup)
+
+  ;; Make "previous-years" and "created-todays" widgets collapsed by default
+  (vulpea-ui-widget-set 'journal-previous-years :collapsed t)
+  (vulpea-ui-widget-set 'journal-created-today :collapsed t)
   :bind (
          :map org-mode-map
          ("M-[" . vulpea-journal-previous)
