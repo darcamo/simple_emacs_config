@@ -6491,7 +6491,7 @@ Issue in vulpea repository: [[https://github.com/d12frosted/vulpea/issues/362][#
 
 *TODO*: Create a command to add an entry to =vulpea-tag-links-id-tag-pairs=, then gather the list of notes with the tag and call =vulpea-db-sync-update-file= for each file. This makes sure the new links are created right away without requiring a full db scan with =vulpea-db-sync-full-scan=.
 
-*** vulpea-dblock
+*** COMMENT vulpea-dblock
 https://github.com/Arenile/vulpea-dblock
 
 Declarative dynamic blocks for vulpea with reactive, incremental refresh.
