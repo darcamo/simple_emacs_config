@@ -5646,7 +5646,10 @@ TODO: See [[https://elpa.gnu.org/packages/denote-journal.html#h:create-a-journal
 *** Don't enable vulpea in computers where I don't have notes - START
 Note that the code here is missing a closing parenthesis on purpose
 #+begin_src emacs-lisp
-(when (or (file-exists-p "~/notes/") (file-exists-p "~/notes_work/"))
+(setq darcamo/vulpea-personal-notes-dir "~/notes/")
+(setq darcamo/vulpea-work-notes-dir "~/notes_work/")
+
+(when (or (file-exists-p darcamo/vulpea-personal-notes-dir) (file-exists-p darcamo/vulpea-work-notes-dir))
 #+end_src
 
 *** General
@@ -5748,7 +5751,7 @@ This function is intended to be used as the value for `vulpea-ui-backlinks-sort'
          ("C-c n m s" . vulpea-schema-insert-fields)
          )
   :custom
-  (vulpea-db-sync-directories '("~/notes/" "~/notes_work/"))
+  (vulpea-db-sync-directories (list darcamo/vulpea-personal-notes-dir darcamo/vulpea-work-notes-dir))
   (vulpea-default-notes-directory nil)
   (vulpea-db-autosync-mode +1)
   (vulpea-buffer-alias-property "ROAM_ALIASES")
