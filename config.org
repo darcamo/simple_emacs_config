@@ -9220,7 +9220,7 @@ it does not, then apheleia can be used instead.
   :ensure t
   :commands (apheleia-format-buffer apheleia--get-formatters)
   :config
-  (push '(cmakeformat . ("cmake-format" "--in-place" file))
+  (push '(cmakeformat . ("gersemi" "-i" file))
         apheleia-formatters)
   (add-to-list 'apheleia-mode-alist '(cmake-ts-mode . cmakeformat))
 
