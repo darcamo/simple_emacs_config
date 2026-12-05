@@ -10430,7 +10430,7 @@ https://github.com/dandavison/xenops
 
 I'm not sure if it replaces Auctex, of if it's supposed to be used alongside it.
 
-* Viewers (PDF, epub, browser, etc)
+* Viewers (PDF, epub, etc)
 ** PDF                                                                         :PDF:
 *** PDF-tools package
 It seems there is a [[https://github.com/alberti42/fork-pdf-tools/][fork]] that fix issues and merge PRs, since the original repo has not
@@ -10575,6 +10575,7 @@ Similarly, but with slightly different semantics and often more useful, is
   )
 #+end_src
 
+* Browsers
 ** eww
 *** Modify a few shr faces
 #+begin_src emacs-lisp
@@ -10601,6 +10602,33 @@ Similarly, but with slightly different semantics and often more useful, is
   (add-to-list 'shr-external-rendering-functions
                '(pre . shr-tag-pre-highlight)))
 #+end_src
+
+** egfx-browser
+https://emacs-gfx.github.io/egfx-browser/
+
+*Note*: You need to clone the repo and build it (requires rust). Something like
+#+begin_src bash :eval never
+git clone https://github.com/emacs-gfx/emacs-gfx.git
+cd emacs-gfx
+make native
+make check
+#+end_src
+
+After that, just add the folders =packages/egfx= and =apps/egfx-browser= to the load-path and require the packages.
+#+begin_src emacs-lisp
+(use-package egfx
+  :load-path "~/Programas_Locais/emacs-gfx/packages/egfx/"
+  :defer t
+  )
+
+(use-package egfx-browser
+  :load-path "~/Programas_Locais/emacs-gfx/apps/egfx-browser/"
+  :defer t
+  :commands (egfx-browser-open egfx-browser-bookmarks)
+  )
+#+end_src
+
+*Tip*: Run =M-x egfx-doctor= to check everything is fine.
 
 * Dired                                                                       :Dired:
 ** Configuration
