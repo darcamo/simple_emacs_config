@@ -7860,7 +7860,7 @@ the =c++-ts-mode= was updated to fontify module names and the new keywords prope
 					                       darcamo/cpp-font-lock-module-rules)))))
 #+end_src
 
-*** Change eglot-server-program to configure clangd                  :Eglot:clangd:
+*** COMMENT Change eglot-server-program to configure clangd      :Eglot:LSP:clangd:
 #+begin_src emacs-lisp
 (defun get-clangd-path ()
   "Get the path of the clangd language server."
@@ -7886,6 +7886,16 @@ the =c++-ts-mode= was updated to fontify module names and the new keywords prope
                     "--pch-storage=memory"
                     "--header-insertion=never"
                     "--header-insertion-decorators=0")))
+  )
+#+end_src
+
+*** Change eglot-server-program to configure to configure clice   :Eglot:LSP:clice:
+#+begin_src emacs-lisp
+(use-package eglot
+  :config
+  (add-to-list 'eglot-server-programs
+               '((c-mode c-ts-mode c++-mode c++-ts-mode)
+                 . ("clice" "serve")))
   )
 #+end_src
 
