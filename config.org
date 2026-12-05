@@ -2621,7 +2621,7 @@ In both cases you are prompted for a language.
                                   ("~/notes_work/" . 0)
                                   ("~/.local/share/vcpkg/" . 0)
                                   ("~/.emacs.d/elpaca/sources/vulpea" . 0)
-                                  ("~/Programas_locais/emacs/" . 0)
+                                  ("~/Programas_Locais/emacs/" . 0)
                                   ;; ("~/.emacs.d/elpaca/sources/vulpea-agenda" . 0)
                                   ;; ("~/.emacs.d/elpaca/sources/vulpea-auto-tag" . 0)
                                   ;; ("~/.emacs.d/elpaca/sources/vulpea-tag-links" . 0)
@@ -12575,6 +12575,11 @@ https://codeberg.org/sczi/opencode.el
   :ensure (opencode :type git :host codeberg :repo "sczi/opencode.el")
   :commands (opencode opencode-connect))
 #+end_src
+
+** TODO Superchat
+https://github.com/yibie/superchat
+
+A native agent for LLMs in Emacs.
 
 * SSH File Modes
 Improve viewing SSH key related files (=authorized_keys= and =know_hosts=)
