@@ -12013,16 +12013,18 @@ a symbol."
                                                      deepseek/deepseek-v4-flash
                                                      x-ai/grok-code-fast-1
                                                      openai/gpt-6-luna
-                                                     openai/gpt-4o
+                                                     ;; openai/gpt-4o
                                                      openai/gpt-5.4-nano
                                                      openai/gpt-5.4
                                                      openai/gpt-5.3-codex
+                                                     openai/gpt-5.1-codex-mini
                                                      anthropic/claude-sonnet-4
                                                      qwen/qwen3.6-plus
                                                      qwen/qwen3.7-max
                                                      google/gemini-2.5-pro
                                                      google/gemini-2.5-flash
                                                      google/gemini-4-argon
+                                                     google/gemini-nano-banana-2.1
                                                      z-ai/glm-5.1
                                                      z-ai/glm-5.2  ;; Seems really good
                                                      z-ai/glm-4.5-air  ;; Cheap
