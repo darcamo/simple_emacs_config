@@ -11983,15 +11983,26 @@ a symbol."
   (gptel-mode . darcamo/fontify-gptel-org-buffers)
   (gptel-mode . visual-line-mode)
   :config
-  (gptel-make-ollama
-      "Ollama"                               ;Any name of your choosing
-    :host "localhost:11434"                ;Where it's running
-    :models '(oamazonasgabriel/qwen3.5-9b:q4-16gbGPU
-              gemma4:latest
-              qwen3.6:27b
-              qwen3.6:latest
-              )
-    :stream t)
+ (gptel-make-ollama
+  "Ollama" ;Any name of your choosing
+  :host "localhost:11434" ;Where it's running
+  :models
+  '(oamazonasgabriel/qwen3.5-9b:q4-16gbGPU
+    llama3.2:3b gemma4:latest qwen3.6:latest
+    (qwen4:35b-a3b
+     .
+     (:description
+      "Alibaba's newest open model, is fast and efficient, built for long, multi-step work like coding, agents and everyday knowledge tasks."
+      :capabilities (media tool)
+      :mime-types ("image/jpeg" "image/png")))
+    (mimo-v2.6
+     .
+     (:description
+      "MiMo-V2.6-Distill-Qwen-9B is Xiaomi MiMo’s 9B model for code and agent workflows"
+      :capabilities (media tool)
+      :mime-types
+      ("image/jpeg" "image/png"))))
+  :stream t)
 
   (gptel-make-openai "llama-cpp"          ;Any name
     :stream t                             ;Stream responses
@@ -12002,13 +12013,14 @@ a symbol."
   ;; Add a copilot backend
   (gptel-make-gh-copilot "Copilot"
     :models '(
-    gpt-6-luna    ;; Mais barato
-    gpt-5.3-codex ;; Mais caro
-    gpt-6.1-sol   ;; Mais caro
-    gemini-3.8-flash  ;; Custo intermediário
-    claude-haiku-5.5  ;; Mais barato
+              auto
+              gpt-6-luna    ;; Mais barato
+              gpt-5.3-codex ;; Mais caro
+              gpt-6.1-sol   ;; Mais caro
+              gemini-3.8-flash  ;; Custo intermediário
+              claude-haiku-5.5  ;; Mais barato
+              )
     )
-  )
 
   ;; TODO: Add gemma-4
   (gptel-make-openai "OpenRouter"
@@ -12041,6 +12053,7 @@ a symbol."
                                                      z-ai/glm-4.6v
                                                      minimax/minimax-m2.5
                                                      moonshotai/kimi-k2.6
+                                                     deepseek/deepseek-v4-flash-vision-exp ;; Vision model (good for OCR)
                                                      )))
   (setq-default gptel-expert-commands t)
 
