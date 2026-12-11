@@ -7791,16 +7791,14 @@ YOU NEED TO MANUALLY INSTALL THE GRAMMAR. You can do it with the code below.
   :bind (:map c-mode-base-map
               ([C-S-f9] . cmake-integration-generate-project-documentation)  ;; Generate the doxygen documentation
               ([C-S-f10] .  cmake-integration-view-project-documentation)
-              ;; Alternate between header and source. You could also use lsp-clangd-find-other-file instead
+              ;; Alternate between header and source.
               ("M-o" . ff-find-other-file)
-              ("M-O" . lsp-clangd-find-other-file)
 
               :map c-ts-base-mode-map
               ([C-S-f9] . cmake-integration-generate-project-documentation)  ;; Generate the doxygen documentation
               ([C-S-f10] .  cmake-integration-view-project-documentation)
-              ;; Alternate between header and source. You could also use lsp-clangd-find-other-file instead
+              ;; Alternate between header and source.
               ("M-o" . ff-find-other-file)
-              ("M-O" . lsp-clangd-find-other-file)
               )
 
   :config
