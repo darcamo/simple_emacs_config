@@ -2997,6 +2997,7 @@ https://github.com/lorniu/gt.el
   (org-hide-emphasis-markers t)  ;; font-lock should hide the emphasis markers
   (org-image-actual-width '(600))
 
+  (org-columns-default-format "%TODO %35ITEM %CREATED %ID %TAGS")
 
   ;; T0D0 Keywords and colors
   (org-todo-keywords
