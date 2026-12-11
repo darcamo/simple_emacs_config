@@ -7927,6 +7927,12 @@ main file.
   (add-to-list 'cc-search-directories "../include")
   (add-to-list 'cc-search-directories "../src")
   (add-to-list 'cc-search-directories "../inc")
+
+  (add-to-list 'cc-search-directories "../module")
+
+  ;; For C++ modules
+  (add-to-list 'cc-other-file-alist '("\\.cppm\\'" ("\.cpp")))
+  (add-to-list 'cc-other-file-alist '("\\.cpp\\'" (".hpp" ".hh" ".h" ".cppm")))
   )
 #+end_src
 
