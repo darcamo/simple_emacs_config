@@ -10831,6 +10831,10 @@ The code below will make emacs recognize a folder with a =.project= file as a pr
 ** Make project ignore the .venv folder                                       :venv:
 #+begin_src emacs-lisp
 (add-to-list 'project-vc-ignores "./.venv/")
+(add-to-list 'project-vc-ignores "./.clice/")
+(add-to-list 'project-vc-ignores "*/_deps/")
+(add-to-list 'project-vc-ignores "*/CMakeFiles/")
+(add-to-list 'project-vc-ignores "*/.cmake/api/")
 #+end_src
 
 * TODO References: Bibtex, bibtex-completions, org-ref [0/3]    :References:
