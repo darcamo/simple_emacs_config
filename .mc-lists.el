@@ -37,6 +37,7 @@
         markdown-end-of-line
         markdown-forward-paragraph
         markdown-outdent-or-delete
+        markdown-ts-demote
         nxml-electric-slash
         org-beginning-of-line
         org-ctrl-c-star
