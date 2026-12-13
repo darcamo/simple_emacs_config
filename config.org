@@ -7102,6 +7102,7 @@ the other one separately.
      "\\*Async Shell Command\\*"
      help-mode
      compilation-mode
+     cmake-integration-comint-mode
      ert-results-mode
      flymake-diagnostics-buffer-mode))
   (popper-display-control 'user)
@@ -8169,6 +8170,7 @@ uses the =.ts= extension for itsa (translation) language files.
   (cmake-integration-generator "Ninja")
   (cmake-integration-use-separated-compilation-buffer-for-each-target t)
   (cmake-integration-build-dir "build/no-preset")
+  (cmake-integration-program-launcher-function 'custom-comint)
 
   :config
   (cmake-integration-automatic-persistence-mode))
