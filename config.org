@@ -7490,8 +7490,12 @@ as capf the combination of `eglot-completion-at-point' and
          :map c++-ts-mode-map (("M-I" . consult-eglot-symbols))
          :map python-mode-map (("M-I" . consult-eglot-symbols))
          :map python-ts-mode-map (("M-I" . consult-eglot-symbols))
-         :map go-ts-mode-map (("M-I" . consult-eglot-symbols))
          )
+  )
+
+(use-package go-ts-mode
+  :defer t
+  :bind (:map go-ts-mode-map (("M-I" . consult-eglot-symbols)))
   )
 #+end_src
 
