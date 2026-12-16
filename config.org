@@ -3189,7 +3189,7 @@ https://github.com/lorniu/gt.el
   (if org-hide-emphasis-markers
       (set-variable 'org-hide-emphasis-markers nil)
     (set-variable 'org-hide-emphasis-markers t))
-  (org-mode-restart))
+  (font-lock-fontify-buffer))
 
 
 ;; Advice org-fill-paragraph such that id does nothing inside code blocks
