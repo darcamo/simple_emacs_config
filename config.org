@@ -6201,18 +6201,43 @@ We need to change =vulpea-ui--widget-registry=.
    (t
     "<unknown>")))
 
-(defun darcamo--get-emails (vulpea-note)
-  "Get the emails of a VULPEA-NOTE.
 
-Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
-  (when-let* ((email-org-link (vulpea-meta-get-list vulpea-note "Email")))
+;; OBS: It seems `vulpea-meta-get-list` always read the files from disk
+;; (defun darcamo--get-emails (vulpea-note)
+;;   "Get the emails of a VULPEA-NOTE.
 
+;; Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
+;;   (when-let* ((email-org-link (vulpea-meta-get-list vulpea-note "Email")))
+
+;;     (s-join
+;;      ", "
+;;      (mapcar
+;;       (lambda (link)
+;;         (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
+;;       email-org-link))))
+
+
+(defun darcamo/get-emails-from-note-id (id)
+  "docstring"
+  (let ((rows
+         (emacsql
+          (vulpea-db)
+          `[:select
+            value
+            :from meta
+            :where (and (= note_id ,id) (= key "Email"))])))
     (s-join
      ", "
      (mapcar
-      (lambda (link)
-        (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
-      email-org-link))))
+      (lambda (row)
+        (plist-get (darcamo/extract-raw-email-from-org-link (car row)) :email))
+      rows))))
+
+
+(defun darcamo--get-emails (vulpea-note)
+  "docstring"
+  (let ((note-id (vulpea-note-id vulpea-note)))
+    (darcamo/get-emails-from-note-id note-id)))
 
 
 (use-package
