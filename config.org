@@ -6218,41 +6218,17 @@ We need to change =vulpea-ui--widget-registry=.
 
 
 ;; OBS: It seems `vulpea-meta-get-list` always read the files from disk
-;; (defun darcamo--get-emails (vulpea-note)
-;;   "Get the emails of a VULPEA-NOTE.
+(defun darcamo--get-emails (vulpea-note)
+  "Get the emails of a VULPEA-NOTE.
 
-;; Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
-;;   (when-let* ((email-org-link (vulpea-meta-get-list vulpea-note "Email")))
-
-;;     (s-join
-;;      ", "
-;;      (mapcar
-;;       (lambda (link)
-;;         (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
-;;       email-org-link))))
-
-
-(defun darcamo/get-emails-from-note-id (id)
-  "docstring"
-  (let ((rows
-         (emacsql
-          (vulpea-db)
-          `[:select
-            value
-            :from meta
-            :where (and (= note_id ,id) (= key "Email"))])))
+Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
+  (when-let* ((email-org-link (vulpea-note-meta-get-list vulpea-note "Email")))
     (s-join
      ", "
      (mapcar
-      (lambda (row)
-        (plist-get (darcamo/extract-raw-email-from-org-link (car row)) :email))
-      rows))))
-
-
-(defun darcamo--get-emails (vulpea-note)
-  "docstring"
-  (let ((note-id (vulpea-note-id vulpea-note)))
-    (darcamo/get-emails-from-note-id note-id)))
+      (lambda (link)
+        (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
+      email-org-link))))
 
 
 (use-package
@@ -6264,8 +6240,7 @@ We need to change =vulpea-ui--widget-registry=.
        '(("Contatos" .
           (:filter
            (:tags-all ("pessoas") :tags-none ("category"))
-           ;; :columns (title (meta "country") (meta "producer") tags modified)
-           :columns (title (fn "Email" darcamo--get-emails :width 40) tags backlinks)
+           :columns (title (meta "Team" :width 20) (fn "Email" darcamo--get-emails :width 40) tags backlinks)
            ;; Column to sort . t, for reversed
            :sort ("Title" . nil)))
          ("TODOs" .
