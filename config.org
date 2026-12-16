@@ -4471,6 +4471,13 @@ Org-mode does not add any face to quote and verse blocks by default. This can be
     "Face for Org-Mode links starting with file:."
     :group 'org-faces)
 
+    (defface org-link-attachment
+    '((t :foreground "DarkOrange"
+         :inherit org-link-file
+         ))
+    "Face for Org-Mode links starting with file:."
+    :group 'org-faces)
+
   :config
   (org-link-set-parameters
    "id"
@@ -4479,6 +4486,10 @@ Org-mode does not add any face to quote and verse blocks by default. This can be
   (org-link-set-parameters
    "file"
    :face 'org-link-file)
+
+   (org-link-set-parameters
+   "attachment"
+   :face 'org-link-attachment)
   )
 #+end_src
 
