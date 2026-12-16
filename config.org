@@ -6355,7 +6355,7 @@ turned into a link to the corresponding vulpea-journal note.
  (add-to-list 'embark-keymap-alist '(org-timestamp . embark-org-timestamp-map)))
 #+end_src
 
-*** ace-link-vui
+*** COMMENT ace-link-vui
 Jump to and activate any widget in a VUI buffer using avy-style overlay hints.
 
 Just put cursor in the VUI buffer and press "o" or "O" to see overlay hints appear on all
@@ -6371,6 +6371,8 @@ widgets.
 #+end_src
 
 *** vulpea-agenda
+Wraps =org-agenda= to dynamically add files in vulpea folder to =org-agenda-files=.
+
 #+begin_src emacs-lisp
 (use-package vulpea-agenda
   :ensure (vulpea-agenda :type git :host github :protocol ssh
