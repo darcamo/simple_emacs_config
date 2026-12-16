@@ -5911,7 +5911,7 @@ Useful types:
 *Note*: =vulpea-ui-schema-dashboard= has a nice UI showing the health of the database in a
 dedicated buffer.
 
-**** Function to validate URL fields
+**** Function to validate URL and mailto fields
 #+begin_src emacs-lisp
 (defun valid-url-p (url)
   "Check if the string URL is a valid URL."
@@ -5932,6 +5932,25 @@ dedicated buffer.
   (if (valid-url-p s)
       t
     (valid-url-p (extract-raw-link-from-org-link s))))
+
+
+(defconst darcamo/org-mailto-regexp
+  "\\[\\[mailto:\\([^]@[:space:]]+@[^]@[:space:]]+\\)\\(?:\\]\\[\\([^]]*\\)\\)?\\]\\]"
+  "Regexp matching org-mode mailto links.
+Group 1 is the email address, group 2 (optional) is the description.")
+
+
+(defun darcamo/extract-raw-email-from-org-link (link-string)
+  (when (string-match darcamo/org-mailto-regexp link-string)
+    (list
+     :email (match-string 1 link-string)
+     :description (match-string 2 link-string))))
+
+
+(defun darcamo/vulpea-validate-email-link-schema (value note)
+  "Check if the field VALUE on NOTE is a valid email link."
+  (when (string-match darcamo/org-mailto-regexp value)
+    t))
 
 
 (defun darcamo/vulpea-validate-with-site-schema (value note)
@@ -5988,7 +6007,7 @@ See the documentation in [[https://github.com/d12frosted/vulpea/blob/master/docs
  (vulpea-schema-define
   'contact
   :predicate (lambda (note) (member "pessoas" (vulpea-note-tags note)))
-  :fields '((:key "Email" :type string equired nil :multiple t)
+  :fields '((:key "Email" :type string equired nil :multiple t :validate darcamo/vulpea-validate-email-link-schema)
             (:key "Celular" :type string :required nil)
             (:key "Linkedin" :validate darcamo/vulpea-validate-with-site-schema :required nil)))
 
