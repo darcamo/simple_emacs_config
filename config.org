@@ -2957,6 +2957,26 @@ https://github.com/lorniu/gt.el
     ("xmind" . "xmind-zen %s")))
 
 
+(defun darcamo/tag-sort-func (x y)
+  "Sort tags X and Y.
+
+This function is suitable to be set as the value of `org-tags-sort-function'.
+
+This sort function always put a TODO tag as the first tag and an ATTACH
+tag as the last tag."
+  (cond
+   ((string= "attach" (downcase x))
+    nil)
+   ((string= "attach" (downcase y))
+    t)
+   ((string= "todo" (downcase x))
+    t)
+   ((string= "todo" (downcase y))
+    nil)
+   (t
+    (string< x y))))
+
+
 (use-package org
   :mode
   ;; Usa o org-mode para arquivos README
@@ -2979,12 +2999,7 @@ https://github.com/lorniu/gt.el
 
   ;; When tags are added, sort them alfabetically. However, always put
   ;; the "ATTACH" tag at the end
-  (org-tags-sort-function (lambda (x y)
-                            (if (string= "attach" (downcase x))
-                                nil
-                              (if (string= "attach" (downcase y))
-                                  t
-                                (string< x y)))))
+  (org-tags-sort-function 'darcamo/tag-sort-func)
 
   (org-attach-use-inheritance t)
 
