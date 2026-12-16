@@ -3286,6 +3286,9 @@ https://github.com/lorniu/gt.el
                               'org-metaleft
                             'drag-stuff-left))))
          ;; xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+         :map org-read-date-minibuffer-local-map
+         ;; Allow me to quit entering a date by pressing "q"
+         ("q" . minibuffer-keyboard-quit)
          )
   )
 #+end_src
@@ -4417,19 +4420,6 @@ Set ~org-odt-preferred-output-format~ to "docx" to export to docx instead.
 
 #+end_src
 
-** Keybindings                                                         :Keybindings:
-#+begin_src emacs-lisp
-(use-package org
-  :defer t
-  :bind
-  (
-   ;; ("<C-S-f5>" . my-org-textcolor-red-macro)
-   :map org-read-date-minibuffer-local-map
-   ;; Allow me to quit entering a date by pressing "q"
-   ("q" . minibuffer-keyboard-quit)
-   ))
-#+end_src
-
 ** Add more structure templates
 #+begin_src emacs-lisp
 ;; Allow expanding "<p" to a "begin_src python" block
@@ -4443,7 +4433,6 @@ Set ~org-odt-preferred-output-format~ to "docx" to export to docx instead.
 #+end_src
 
 ** Org-mode Appearance                                                  :Appearance:
-
 *** Add a face for quote and verse blocks
 Org-mode does not add any face to quote and verse blocks by default. This can be changed by setting the =org-fontify-quote-and-verse-blocks= variable to =t=.
 
@@ -4547,7 +4536,7 @@ for some interesting options.
                    ))
 
   :config
-  ;; By default both org-code and org-vertavim faces just inherit from the shadow
+  ;; By default both org-code and org-verbatim faces just inherit from the shadow
   ;; face. This makes them undistinguishable. Let's modify the color of the
   ;; org-code face to something different
   (set-face-attribute 'org-code nil :foreground "indian red")
@@ -4714,21 +4703,25 @@ This is controlled by the variables
 
 (add-hook 'Info-mode-hook #'darcamo/fontify-info-buffer)
 #+end_src
-** Specific faces for TODO keywords
+** COMMENT Specific faces for TODO keywords
 https://www.i3s.unice.fr/~malapert/emacs_orgmode.html
 
-Try addapting the example below
-#+begin_example
-(setq org-todo-keyword-faces
-      '(("IDEA" . (:foreground "GoldenRod" :weight bold))
-        ("NEXT" . (:foreground "IndianRed1" :weight bold))
-        ("STARTED" . (:foreground "OrangeRed" :weight bold))
-        ("WAITING" . (:foreground "coral" :weight bold))
-        ("CANCELED" . (:foreground "LimeGreen" :weight bold))
-        ("DELEGATED" . (:foreground "LimeGreen" :weight bold))
-        ("SOMEDAY" . (:foreground "LimeGreen" :weight bold))
-        ))
-#+end_example
+*Note*: This has no effect if =org-modern-mode= is enabled, since it changes the appearance of the TODO keywords.
+
+Addapt the code below to TODO keywords you se
+#+begin_src emacs-lisp
+(use-package org-mode
+  :defer t
+  :custom
+  (org-todo-keyword-faces '(("IDEA" . (:foreground "GoldenRod" :weight bold))
+                            ("NEXT" . (:foreground "IndianRed1" :weight bold))
+                            ("STARTED" . (:foreground "OrangeRed" :weight bold))
+                            ("WAITING" . (:foreground "coral" :weight bold))
+                            ("CANCELED" . (:foreground "LimeGreen" :weight bold))
+                            ("DELEGATED" . (:foreground "LimeGreen" :weight bold))
+                            ("SOMEDAY" . (:foreground "LimeGreen" :weight bold))
+                            )))
+#+end_src
 
 ** COMMENT SVG tag mode
 #+begin_src emacs-lisp
@@ -4830,15 +4823,6 @@ Layer darcamo-preview-latex
         ([C-f5] . org-latex-preview)
         )
   )
-
-
-;; (use-package org-fragtog
-;;   :ensure t
-;;   :commands (org-fragtog-mode)
-;;   :hook (org-mode . org-fragtog-mode)
-;;   :hook (python-mode . org-fragtog-mode)
-;;   :hook (c-mode-common . org-fragtog-mode)
-;;   )
 #+end_src
 
 * Org-mode Ecosystem Packages
