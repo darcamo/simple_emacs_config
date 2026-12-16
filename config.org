@@ -6201,6 +6201,20 @@ We need to change =vulpea-ui--widget-registry=.
    (t
     "<unknown>")))
 
+(defun darcamo--get-emails (vulpea-note)
+  "Get the emails of a VULPEA-NOTE.
+
+Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
+  (when-let* ((email-org-link (vulpea-meta-get-list vulpea-note "Email")))
+
+    (s-join
+     ", "
+     (mapcar
+      (lambda (link)
+        (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
+      email-org-link))))
+
+
 (use-package
  vulpea-ui
  :defer t
@@ -6211,7 +6225,7 @@ We need to change =vulpea-ui--widget-registry=.
           (:filter
            (:tags-all ("pessoas") :tags-none ("category"))
            ;; :columns (title (meta "country") (meta "producer") tags modified)
-           :columns (title context tags backlinks)
+           :columns (title (fn "Email" darcamo--get-emails :width 40) tags backlinks)
            ;; Column to sort . t, for reversed
            :sort ("Title" . nil)))
          ("TODOs" .
