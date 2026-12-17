@@ -3512,8 +3512,20 @@ tag as the last tag."
 ;;   (org-agenda-mode . origami-mode)
 ;;   )
 #+end_src
-*** TODO org-timegrid
+*** TODO COMMENT org-timegrid
 https://github.com/Gleek/org-timegrid
+
+#+begin_src emacs-lisp
+(use-package org-timegrid
+  :ensure t
+  :commands (org-timegrid-week)
+  :bind ("C-c A" . org-timegrid-week)
+
+  ;; See org-timegrid-org-tag-color-alist variable
+  ;; See org-timegrid-org-capture-file variable
+
+  )
+#+end_src
 
 *** TODO emacs-calfw
 https://github.com/kiwanami/emacs-calfw
@@ -10498,8 +10510,9 @@ https://github.com/dandavison/xenops
 I'm not sure if it replaces Auctex, of if it's supposed to be used alongside it.
 
 * Viewers (PDF, epub, etc)
-** PDF                                                                         :PDF:
+** PDF                                                                    :PDF:
 *** PDF-tools package
+**** General
 It seems there is a [[https://github.com/alberti42/fork-pdf-tools/][fork]] that fix issues and merge PRs, since the original repo has not
 being updated for a while. It might be a good idea to try it.
 
@@ -10519,7 +10532,7 @@ being updated for a while. It might be a good idea to try it.
   )
 #+end_src
 
-*** Restore page in the PDF on next visit - saveplace-pdf-view
+**** Restore page in the PDF on next visit - saveplace-pdf-view
 #+begin_src emacs-lisp
 (use-package saveplace-pdf-view
   :ensure t
@@ -10528,14 +10541,14 @@ being updated for a while. It might be a good idea to try it.
   (save-place-mode 1))
 #+end_src
 
-*** COMMENT Integration with org (create org-links)                       :OrgMode:
+**** COMMENT Integration with org (create org-links)                      :OrgMode:
 #+begin_src emacs-lisp
 (use-package org-pdftools
   :ensure t
   :hook (org-mode . org-pdftools-setup-link))
 #+end_src
 
-*** Keybindings                                                       :Keybindings:
+**** Keybindings                                                      :Keybindings:
 #+begin_src emacs-lisp
 (use-package pdf-view
   :defer t
@@ -10567,6 +10580,25 @@ being updated for a while. It might be a good idea to try it.
          ("<M-down>" . (lambda () (interactive) (pdf-view-next-line-or-next-page 4)))
          )
   )
+#+end_src
+
+** COMMENT emureader
+https://github.com/emacsmirror/emureader
+
+An alternative to pdf-tools
+
+Well-supported Formats
+- PDF
+- EPUB
+- MOBI
+- FB2
+- XPS/OpenXPS
+- CBZ
+
+#+begin_src emacs-lisp
+(use-package emureader
+  :ensure (emureader :type git :host github :repo "emacsmirror/emureader")
+)
 #+end_src
 
 ** COMMENT Emacs Reader
