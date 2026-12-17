@@ -5769,6 +5769,7 @@ This function is intended to be used as the value for `vulpea-ui-backlinks-sort'
   (vulpea-db-sync-external-method 'poll)
   (vulpea-db-parse-method 'single-temp-buffer)
   (vulpea-db-async-extraction t)
+  (vulpea-mentions-exclude-linked nil)
   (vulpea-select-annotate-matchable nil)
   (vulpea-find-backlink-expand-aliases nil)
   (vulpea-create-default-template '(:file-name "${timestamp}_${slug}.org"
