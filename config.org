@@ -6849,8 +6849,10 @@ The code here just close the missing parenthesis
 :defer t
 :config
 
+;; #FCEB8C is a good value for light themes, while #6A5800 is a good value for
+;; #dark themes
 (defface darcamo/double-caret-highlight-face
-  '((t (:background "yellow")))
+  '((t (:background "#6A5800")))
   "Face for text between ^^...^^ in Org buffers.")
 
 (defun my-org-fontify-double-carets (limit)
