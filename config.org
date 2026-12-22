@@ -6241,7 +6241,7 @@ We need to change =vulpea-ui--widget-registry=.
 
 
 ;; OBS: It seems `vulpea-meta-get-list` always read the files from disk
-(defun darcamo--get-emails (vulpea-note)
+(defun darcamo--get-emails-from-vulpea-metadata (vulpea-note)
   "Get the emails of a VULPEA-NOTE.
 
 Ge the value of the Email metadata in a note. Multiple emails are returned, separated by commas."
@@ -6253,6 +6253,23 @@ Ge the value of the Email metadata in a note. Multiple emails are returned, sepa
         (plist-get (darcamo/extract-raw-email-from-org-link link) :email))
       email-org-link))))
 
+(defun darcamo--get-vulpea-note-vault (note)
+  "Get the vault that the note belongs to.
+
+Vault here means if its a Home note, a Work note or a Journal note. This
+is indicated by the note path."
+  (let* ((note-path (vulpea-note-path note))
+         (note-directory (file-name-directory note-path)))
+    (cond
+     ((string-match-p "/notes/journal/" note-directory)
+      "📅")
+     ((string-match-p "/notes_work/" note-directory)
+      "🏢")
+     ((string-match-p "/notes/" note-directory)
+      "🏠")
+     (t
+      "Unknown"))))
+
 
 (use-package
   vulpea-ui
@@ -6263,7 +6280,7 @@ Ge the value of the Email metadata in a note. Multiple emails are returned, sepa
         '(("Contatos" .
            (:filter
             (:tags-all ("pessoas") :tags-none ("category"))
-            :columns (title (meta "Team" :width 20) (fn "Email" darcamo--get-emails :width 40) tags backlinks)
+            :columns (title (meta "Team" :width 20) (fn "Email" darcamo--get-emails-from-vulpea-metadata :width 40) tags backlinks)
             ;; Column to sort . t, for reversed
             :sort ("Title" . nil)))
           ("TODOs" .
@@ -6294,7 +6311,7 @@ Ge the value of the Email metadata in a note. Multiple emails are returned, sepa
                       (note-modified-date
                        (substring (vulpea-note-modified-at note) 0 10)))
                    (equal note-modified-date todays-date)))))
-            :columns ((title :width 90) modified tags))))))
+            :columns ((fn "Type" darcamo--get-vulpea-note-vault) (title :width 90) modified created tags))))))
 #+end_src
 
 *** Vulpea-journal
