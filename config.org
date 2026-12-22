@@ -6008,6 +6008,16 @@ See the documentation in [[https://github.com/d12frosted/vulpea/blob/master/docs
      :multiple t)))
 
  (vulpea-schema-define
+  'repo
+  :predicate (lambda (n) (vulpea-note-meta-get n "Repo"))
+  :fields
+  '((:key
+     "Repo"
+     :validate darcamo/vulpea-validate-with-site-schema
+     :required t
+     :multiple t)))
+
+ (vulpea-schema-define
   'team-member
   :predicate (lambda (n) (vulpea-note-meta-get n "Team"))
   :fields
