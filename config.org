@@ -6255,33 +6255,46 @@ Ge the value of the Email metadata in a note. Multiple emails are returned, sepa
 
 
 (use-package
- vulpea-ui
- :defer t
- :config
- ;; Define some collections
- (setq vulpea-ui-collection-views
-       '(("Contatos" .
-          (:filter
-           (:tags-all ("pessoas") :tags-none ("category"))
-           :columns (title (meta "Team" :width 20) (fn "Email" darcamo--get-emails :width 40) tags backlinks)
-           ;; Column to sort . t, for reversed
-           :sort ("Title" . nil)))
-         ("TODOs" .
-          (:filter
-           (:todo "TODO")
-           :columns (todo scheduled deadline title tags)))
-         ("Orphans" .
-          (:filter
-           (:tags-none ("journal") :source vulpea-db-query-orphan-notes)))
-         ("Online Courses" .
-          (:filter
-           (:tags-all ("curso"))
-           :columns
-           ((title :width 90)
-            (meta "Horas")
-            (meta "Idioma")
-            (property "CREATED")
-            (fn "Site" darcamo--get-course-site)))))))
+  vulpea-ui
+  :defer t
+  :config
+  ;; Define some collections
+  (setq vulpea-ui-collection-views
+        '(("Contatos" .
+           (:filter
+            (:tags-all ("pessoas") :tags-none ("category"))
+            :columns (title (meta "Team" :width 20) (fn "Email" darcamo--get-emails :width 40) tags backlinks)
+            ;; Column to sort . t, for reversed
+            :sort ("Title" . nil)))
+          ("TODOs" .
+           (:filter
+            (:todo "TODO")
+            :columns (todo scheduled deadline title tags)))
+          ("Orphans" .
+           (:filter
+            (:tags-none ("journal") :source vulpea-db-query-orphan-notes)))
+          ("Online Courses" .
+           (:filter
+            (:tags-all ("curso"))
+            :columns
+            ((title :width 90)
+             (meta "Horas")
+             (meta "Idioma")
+             (property "CREATED")
+             (fn "Site" darcamo--get-course-site))))
+          ("Modified Today" .
+           (:filter
+            (:predicate
+             (lambda
+               (note)
+               (when (equal 0 (vulpea-note-level note))
+                 (let
+                     ((todays-date
+                       (format-time-string "%Y-%m-%d"))
+                      (note-modified-date
+                       (substring (vulpea-note-modified-at note) 0 10)))
+                   (equal note-modified-date todays-date)))))
+            :columns ((title :width 90) modified tags))))))
 #+end_src
 
 *** Vulpea-journal
