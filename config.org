@@ -6166,6 +6166,25 @@ Call =vulpea-ui-collection= to view configured collections.
   :after vulpea
   )
 
+(defun darcamo--save-note-buffer-from-sidebar ()
+  "Save buffer of the vulpea note associated with the sidebar.
+
+When you click on something like \"link all\" in the \"Outgoing
+Mentions\" of the sidebar, the associated note will be changed. This
+function can be used to save the note while the focus is still in the
+sidebar.
+
+This can be set to the `C-x C-s' keybinding in the sidebar buffer for
+convenience."
+  (interactive)
+  (when-let* ((main-win (vulpea-ui--get-main-window))
+              (main-buf
+               (when main-win
+                 (window-buffer main-win))))
+
+    (with-current-buffer main-buf
+      (save-buffer))))
+
 (use-package vulpea-ui
   :after vulpea
   :ensure (vulpea-ui :type git :host github :repo "d12frosted/vulpea-ui")
@@ -6193,6 +6212,8 @@ Call =vulpea-ui-collection= to view configured collections.
 
   :hook
   (vulpea-ui-sidebar-mode . visual-line-mode)
+  :bind ( :map vulpea-ui-sidebar-mode-map
+          ("C-x C-s" . darcamo--save-note-buffer-from-sidebar))
   )
 #+end_src
 
