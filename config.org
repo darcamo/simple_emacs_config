@@ -2615,7 +2615,6 @@ In both cases you are prompted for a language.
 
   ;; Track multiple repositories (call `magit-list-repositories' to use it)
   (magit-repository-directories '(
-                                  ("~/git_files/2026-CacheService/" . 0)
                                   ("~/.emacs.d/" . 0)
                                   ("~/notes/" . 0)
                                   ("~/notes_work/" . 0)
