@@ -12788,3 +12788,9 @@ Configuration useful when running Emacs inside WSL.
   (setq browse-url-browser-function 'browse-url-generic)
   )
 #+end_src
+
+* Local Variables on this file
+
+# Local Variables:
+# eval: (delete-trailing-whitespace-mode 1)
+# End:
