@@ -11106,6 +11106,13 @@ https://github.com/captainflasmr/simply-annotate
 Alternativa ao org-noter
 
 * E-Mail
+
+** Only enable this on my local computer - START
+On work I run Emacs inside WSL
+#+begin_src emacs-lisp
+(when (not (darcamo/running-in-wsl-p))
+#+end_src
+
 ** Set some common Email related variables
 #+begin_src emacs-lisp
 ;; The my-define-mail-variables function just define some variables
@@ -11748,6 +11755,10 @@ If you need to customize the CSS, see https://github.com/org-mime/org-mime#css-s
 
 *Note*: There is also the =org-msg= package thatt could be used to send HTML mails.
 
+** Only enable this on my local computer - END
+#+begin_src emacs-lisp
+)
+#+end_src
 * Containers
 ** TODO Dev container                                                       :Docker:
 
